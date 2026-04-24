@@ -1,0 +1,28 @@
+[Unit]
+Description=MTS Monitor — 24/7 X Live transcription
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mts
+Group=mts
+WorkingDirectory=/opt/mts-monitor
+EnvironmentFile=/etc/mts/env
+ExecStart=/opt/mts-monitor/.venv/bin/python -m mts
+Restart=always
+RestartSec=5
+TimeoutStopSec=15
+StandardOutput=journal
+StandardError=journal
+LimitNOFILE=65535
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/mts
+
+[Install]
+WantedBy=multi-user.target

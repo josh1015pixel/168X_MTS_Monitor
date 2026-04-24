@@ -1,0 +1,33 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets and local state
+.env
+.env.*
+cookies.txt
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+var/
+captures/
+
+# Local test artifacts
+*.wav
+mts_capture.wav
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Claude Code local config
+.claude/
